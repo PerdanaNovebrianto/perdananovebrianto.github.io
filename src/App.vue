@@ -43,7 +43,7 @@ const educationAccentClass = {
 }
 
 const openUrl = (url) => {
-  window.open(url, '_blank')
+  window.open(url, '_blank', 'noopener,noreferrer')
 }
 
 onMounted(() => {
@@ -99,7 +99,7 @@ onMounted(() => {
           decoding="async"
           class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-white/30 object-cover shadow-2xl mx-auto mb-stack-sm md:mb-stack-md"
         >
-        <h1 class="font-display-md text-display-lg-mobile md:text-display-lg text-on-surface tracking-tighter text-shadow-lg">
+        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tighter text-shadow-lg">
           {{ profile.name }}
         </h1>
         <p class="font-headline-md text-headline-sm md:text-headline-md text-on-surface max-w-3xl mx-auto font-light text-shadow-md">
