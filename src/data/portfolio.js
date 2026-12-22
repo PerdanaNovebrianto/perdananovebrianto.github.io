@@ -37,7 +37,7 @@ export const sections = [
 export const profile = {
   photo: photoUrl,
   name: 'Perdana Novebrianto Khristi',
-  title: `Experienced web developer with ${getYears('2018-01-01', new Date().toISOString().split('T')[0])}+ years of experience building responsive web applications. Skilled in the Vue.js ecosystem to create reusable components, optimize web performance, and integrate RESTful APIs.`
+  title: `Web developer with ${getYears('2018-01-01', new Date().toISOString().split('T')[0])}+ years of experience turning product needs into web applications people can use with confidence.`
 }
 
 export const experiences = [
@@ -46,15 +46,11 @@ export const experiences = [
     title: 'Frontend Web Developer',
     company: 'PT. Inosoft Trans Sistem',
     description: [
-      'Working on frontend web development based on Vue.js',
-      'Working on frontend web development based on Laravel (blade or Inertia.js)',
-      'Creating reusable components for multiple Vue.js based projects',
-      'Implementing the design into the application view',
-      'Usually use Tailwind.css or Bootstrap',
-      'Use AI to assist optimize and test',
-      'Connect data using rest API to application view',
-      'Manage application version and code with GIT',
-      'Collaboration with project managers and backend teams using Jira tools',
+      'Build frontend features in Vue.js and Laravel Blade or Inertia.js.',
+      'Create reusable components for multiple Vue.js projects.',
+      'Implement designs in the application view with Tailwind CSS or Bootstrap.',
+      'Connect REST API data to the application view.',
+      'Manage application versions with Git and collaborate with project managers and backend teams in Jira.',
     ],
     accent: 'primary',
     icon: faStar,
@@ -65,7 +61,7 @@ export const experiences = [
     title: 'Full Stack Web Developer',
     company: 'Side Project at FKKMK UGM',
     description:[
-      'Developed of the Early Childhood Screening Assessment (ECSA) questionnaire web application to help screen emotional and social disorders in children aged 1.5-5 years and parents using Laravel.'
+      'Developed the Early Childhood Screening Assessment (ECSA) questionnaire web application to help screen emotional and social disorders in children aged 1.5-5 years and parents using Laravel.'
     ],
     accent: 'secondary-fixed',
     icon: faHandshake,
@@ -76,7 +72,7 @@ export const experiences = [
     title: 'Full Stack Web Developer',
     company: 'Side Project at Kagama UGM',
     description:[
-      'Developed an admin system for K-GAMA Health android application using laravel.'
+      'Developed an admin system for the K-GAMA Health Android application using Laravel.'
     ],
     accent: 'secondary-fixed',
     icon: faHandshake,
@@ -87,9 +83,9 @@ export const experiences = [
     title: 'Full Stack Web Developer',
     company: 'CV. Kinariyatama',
     description: [
-      'Developed of the message history feature on admin system for the Matur Dokter android application at the Klaten Health Office (Dinas Kesehatan Klaten) which is used as an integrated emergency management system using CodeIgniter.',
-      'Developed of the Online Bride and Groom (CATIN) web application at the Boyolali Health Office (Dinas Kesehatan Boyolali) which is used as a learning medium and certification of prospective brides using Laravel.',
-      'Developed of the Permata Bersinar web application at the Prambanan Health Center (Puskesmas Prambanan) which is used as a posyandu remaja using CodeIgniter.',
+      'Developed the message history feature on the admin system for the Matur Dokter Android application at the Klaten Health Office, used as an integrated emergency management system with CodeIgniter.',
+      'Developed the Online Bride and Groom (CATIN) web application at the Boyolali Health Office, used as a learning medium and certification of prospective brides, using Laravel.',
+      'Developed the Permata Bersinar web application at the Prambanan Health Center, used as a posyandu remaja, using CodeIgniter.',
     ],
     accent: 'primary',
     icon: faStar,
@@ -103,15 +99,30 @@ export const skillCategories = [
     icon: faDisplay,
     accent: 'primary',
     barClass: 'bg-primary',
-    skills: [
-      { name: 'Vue.js', score: 90 },
-      { name: 'React.js', score: 30 },
-      { name: 'HTML', score: 90 },
-      { name: 'CSS', score: 90 },
-      { name: 'JavaScript', score: 80 },
-      { name: 'TypeScript', score: 20 },
-      { name: 'Tailwind CSS', score: 80 },
-      { name: 'Bootstrap', score: 90 },
+    groups: [
+      {
+        label: 'Frameworks',
+        skills: [
+          { name: 'React.js', level: 'Exploring' },
+          { name: 'Vue.js', level: 'Daily' },
+        ],
+      },
+      {
+        label: 'Languages',
+        skills: [
+          { name: 'CSS', level: 'Daily' },
+          { name: 'HTML', level: 'Daily' },
+          { name: 'JavaScript', level: 'Daily' },
+          { name: 'TypeScript', level: 'Exploring' },
+        ],
+      },
+      {
+        label: 'Styling',
+        skills: [
+          { name: 'Bootstrap', level: 'Daily' },
+          { name: 'Tailwind CSS', level: 'Daily' },
+        ],
+      },
     ],
   },
   {
@@ -119,14 +130,29 @@ export const skillCategories = [
     icon: faServer,
     accent: 'secondary-fixed',
     barClass: 'bg-secondary-fixed',
-    skills: [
-      { name: 'Laravel', score: 70 },
-      { name: 'CodeIgniter', score: 60 },
-      { name: 'Go', score: 30 },
-      { name: 'PHP', score: 70 },
-      { name: 'MySQL', score: 60 },
-      { name: 'PostgreSQL', score: 30 },
-      { name: 'MongoDB', score: 30 },
+    groups: [
+      {
+        label: 'Databases',
+        skills: [
+          { name: 'MongoDB', level: 'Exploring' },
+          { name: 'MySQL', level: 'Familiar' },
+          { name: 'PostgreSQL', level: 'Exploring' },
+        ],
+      },
+      {
+        label: 'Frameworks',
+        skills: [
+          { name: 'CodeIgniter', level: 'Familiar' },
+          { name: 'Laravel', level: 'Daily' },
+        ],
+      },
+      {
+        label: 'Languages',
+        skills: [
+          { name: 'Go', level: 'Exploring' },
+          { name: 'PHP', level: 'Daily' },
+        ],
+      },
     ],
   },
   {
@@ -134,9 +160,15 @@ export const skillCategories = [
     icon: faTerminal,
     accent: 'primary',
     barClass: 'bg-primary',
-    skills: [
-      { name: 'Git', score: 70 },
-      { name: 'CI/CD', score: 60 },
+    groups: [
+      {
+        label: 'Delivery',
+        skills: [{ name: 'CI/CD', level: 'Familiar' }],
+      },
+      {
+        label: 'Version control',
+        skills: [{ name: 'Git', level: 'Daily' }],
+      },
     ],
   },
   {
@@ -144,12 +176,30 @@ export const skillCategories = [
     icon: faScrewdriverWrench,
     accent: 'secondary-fixed',
     barClass: 'bg-secondary-fixed',
-    skills: [
-      { name: 'Cursor', score: 70 },
-      { name: 'Postman', score: 60 },
-      { name: 'Figma', score: 60 },
-      { name: 'Jira', score: 60 },
-      { name: 'Firebase', score: 50 },
+    groups: [
+      {
+        label: 'AI',
+        skills: [
+          { name: 'AI Code Review', level: 'Familiar' },
+          { name: 'AI-Assisted Testing', level: 'Familiar' },
+          { name: 'Vibe Coding', level: 'Familiar' },
+        ],
+      },
+      {
+        label: 'Design and tracking',
+        skills: [
+          { name: 'Figma', level: 'Familiar' },
+          { name: 'Jira', level: 'Familiar' },
+        ],
+      },
+      {
+        label: 'Development',
+        skills: [
+          { name: 'Cursor', level: 'Familiar' },
+          { name: 'Firebase', level: 'Familiar' },
+          { name: 'Postman', level: 'Familiar' },
+        ],
+      },
     ],
   },
 ]
@@ -164,6 +214,7 @@ export const skillCategories = [
 // ]
 
 export const contacts = [
-  { icon: faEnvelope, label: 'EMAIL', title: 'perdananovebrianto@gmail.com', value: 'https://mail.google.com/mail/u/0/?fs=1&to=perdananovebrianto@gmail.com&tf=cm' },
+  { icon: faEnvelope, label: 'EMAIL', title: 'perdananovebrianto@gmail.com', value: 'mailto:perdananovebrianto@gmail.com' },
   { icon: faLinkedin, label: 'LINKEDIN', title: 'perdananovebrianto', value: 'https://www.linkedin.com/in/perdananovebrianto/' },
+  { icon: faGithub, label: 'GITHUB', title: 'PerdanaNovebrianto', value: 'https://github.com/PerdanaNovebrianto' },
 ]

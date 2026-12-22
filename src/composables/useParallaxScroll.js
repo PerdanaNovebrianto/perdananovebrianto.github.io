@@ -272,9 +272,14 @@ export function useParallaxScroll() {
     }
   }
 
-  function applyScrollHintOpacity(p) {
-    const fadeStart = 0.88
-    const opacity = p <= fadeStart ? 1 : Math.max(0, 1 - (p - fadeStart) / (1 - fadeStart))
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  }
+
+  function applyScrollHintOpacity() {
+    const profile = document.getElementById('profile')
+    const profileBottom = profile ? profile.getBoundingClientRect().bottom : window.innerHeight
+    const opacity = profileBottom > window.innerHeight * 0.55 ? 1 : 0
 
     if (scrollHintRef.value) {
       scrollHintRef.value.style.opacity = String(opacity)
@@ -285,16 +290,17 @@ export function useParallaxScroll() {
     const scrollY = getScrollY()
     const p = Math.min(scrollY / getDocHeight(), 1)
     const layout = cachedSunLayout ?? getSunLayout(window.innerWidth, null)
-    const { x: sunX, y: sunY } = getSunPosition(p, scrollY, window.innerWidth / 2, layout)
+    const motionP = prefersReducedMotion() ? 0 : p
+    const { x: sunX, y: sunY } = getSunPosition(motionP, scrollY, window.innerWidth / 2, layout)
 
     if (sunRef.value) {
-      const scale = layout.startScale + p * layout.scaleGrowth
+      const scale = layout.startScale + motionP * layout.scaleGrowth
       sunRef.value.style.transform =
         `translate3d(${sunX}px, ${sunY}px, 0) translate3d(-50%, -50%, 0) scale(${scale})`
     }
 
-    applySunAppearance(p, layout, forceAppearance)
-    applyScrollHintOpacity(p)
+    applySunAppearance(motionP, layout, forceAppearance)
+    applyScrollHintOpacity()
   }
 
   function onScroll() {
@@ -315,8 +321,13 @@ export function useParallaxScroll() {
   }
 
   function scrollToSection(id) {
-    const behavior = isMobileViewport() ? 'auto' : 'smooth'
+    const behavior = isMobileViewport() || prefersReducedMotion() ? 'auto' : 'smooth'
     document.getElementById(id)?.scrollIntoView({ behavior })
+    if (history.replaceState) {
+      history.replaceState(null, '', `#${id}`)
+    } else {
+      location.hash = id
+    }
   }
 
   function observeFadeIn() {
@@ -330,7 +341,7 @@ export function useParallaxScroll() {
           setFadeVisibility(entry.target, entry, entry.isIntersecting)
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.15 },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0 },
     )
 
     for (const el of targets) {
@@ -394,6 +405,11 @@ export function useParallaxScroll() {
     }
 
     applyParallax(true)
+
+    const hashId = location.hash.replace('#', '')
+    if (hashId) {
+      document.getElementById(hashId)?.scrollIntoView({ behavior: 'auto' })
+    }
   })
 
   onUnmounted(() => {

@@ -106,6 +106,39 @@
   --text-label-caps--line-height: 1;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: #12243f;
+  color: #f4f7fb;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sky-copy {
+  color: #12243f;
+}
+
+.sky-copy-muted {
+  color: #1a3358;
+}
+
+:focus-visible {
+  outline: 2px solid #12243f;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #12243f;
+  color: #f4f7fb;
+}
+
 body {
   @apply font-body-md text-on-surface;
   min-height: 100vh;
@@ -464,8 +497,7 @@ html {
 
   .parallax-wave > use:nth-child(1),
   .parallax-wave > use:nth-child(2) {
-    -webkit-animation-play-state: paused;
-    animation-play-state: paused;
+    display: none;
   }
 }
 

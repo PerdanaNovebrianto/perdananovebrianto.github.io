@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted } from 'vue'
-import { faChevronDown, faCircleCheck, faGraduationCap } from '@fortawesome/free-solid-svg-icons'
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import CloudGroup from './components/CloudGroup.vue'
 import ExperienceItem from './components/ExperienceItem.vue'
 import SkillCard from './components/SkillCard.vue'
@@ -37,13 +37,9 @@ const NAV_LINK_IDLE =
 
 const navLinkClass = (id) => (activeSection.value === id ? NAV_LINK_ACTIVE : NAV_LINK_IDLE)
 
-const educationAccentClass = {
-  primary: 'bg-primary',
-  'secondary-fixed': 'bg-secondary-fixed',
-}
-
-const openUrl = (url) => {
-  window.open(url, '_blank', 'noopener,noreferrer')
+const onNavClick = (event, id) => {
+  event.preventDefault()
+  scrollToSection(id)
 }
 
 onMounted(() => {
@@ -53,6 +49,8 @@ onMounted(() => {
 </script>
 
 <template>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <div class="sky-layers" aria-hidden="true">
     <CloudGroup :clouds="backClouds" />
     <div ref="sunRef" id="parallax-sun">
@@ -63,17 +61,20 @@ onMounted(() => {
   </div>
 
   <header class="fixed top-0 w-full z-100 glass-panel glass-panel--header shadow-md">
-    <div class="flex justify-center items-center px-gutter py-4 w-full max-w-container-max mx-auto">
-      <nav class="flex gap-8 items-center" aria-label="Main navigation">
+    <div class="flex justify-center items-center px-gutter py-3 md:py-4 w-full max-w-container-max mx-auto">
+      <nav class="flex flex-wrap justify-center gap-2 md:gap-8 items-center" aria-label="Main navigation">
         <a
           v-for="section in sections"
           :key="section.id"
-          href="#"
+          :href="`#${section.id}`"
+          :aria-label="section.label"
+          :aria-current="activeSection === section.id ? 'true' : undefined"
+          class="nav-link inline-flex flex-col md:flex-row items-center justify-center gap-1 min-h-11 min-w-11 px-2"
           :class="navLinkClass(section.id)"
-          @click.prevent="scrollToSection(section.id)"
+          @click="onNavClick($event, section.id)"
         >
-          <FontAwesomeIcon :icon="section.icon" class="block md:hidden text-xl" />
-          <div class="hidden md:block">{{ section.label }}</div>
+          <FontAwesomeIcon :icon="section.icon" class="block md:hidden text-lg" aria-hidden="true" />
+          <span class="text-[0.65rem] md:text-headline-md leading-none">{{ section.label }}</span>
         </a>
       </nav>
     </div>
@@ -87,29 +88,29 @@ onMounted(() => {
     <FontAwesomeIcon :icon="faChevronDown" class="text-xl md:text-2xl text-white/60 text-shadow-sm" />
   </div>
 
-  <main class="relative z-1">
+  <main id="main" class="relative z-1">
     <section id="profile" class="min-h-screen flex flex-col justify-center items-center px-gutter text-center pt-16 md:pt-20 pb-8">
       <div class="max-w-4xl space-y-stack-sm md:space-y-stack-md">
         <img
           ref="portraitRef"
           :src="profile.photo"
-          alt="portrait"
+          :alt="profile.name"
           width="192"
           height="192"
           decoding="async"
           class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-white/30 object-cover shadow-2xl mx-auto mb-stack-sm md:mb-stack-md"
         >
-        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tighter text-shadow-lg">
+        <h1 class="sky-copy font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter">
           {{ profile.name }}
         </h1>
-        <p class="font-headline-md text-headline-sm md:text-headline-md text-on-surface max-w-3xl mx-auto font-light text-shadow-md">
+        <p class="sky-copy-muted font-headline-md text-headline-sm md:text-headline-md max-w-3xl mx-auto font-normal">
           {{ profile.title }}
         </p>
         <div class="pt-stack-md flex flex-row gap-4 justify-center">
           <button
             type="button"
             class="w-full max-w-40 md:max-w-48 px-6 py-3 md:px-8 md:py-4 glass-panel rounded-lg font-bold cursor-pointer"
-            @click="openUrl('https://github.com/PerdanaNovebrianto')"
+            @click="scrollToSection('experience')"
           >
             Explore Work
           </button>
@@ -126,8 +127,11 @@ onMounted(() => {
 
     <section id="experience" class="py-section-padding px-gutter max-w-container-max mx-auto relative">
       <div class="animate-fade-in text-center mb-20">
-        <h2 class="font-headline-md text-display-md mb-4 text-shadow-lg">Work Experience</h2>
+        <h2 class="sky-copy font-headline-md text-display-md mb-4">Work Experience</h2>
         <div class="w-20 h-1 bg-primary mx-auto rounded-full" />
+        <p class="sky-copy-muted text-body-md md:text-body-lg font-normal leading-relaxed max-w-2xl mx-auto mt-4">
+          Work across product teams and independent projects.
+        </p>
       </div>
       <div class="relative space-y-12">
         <ExperienceItem
@@ -141,9 +145,11 @@ onMounted(() => {
 
     <section id="skills" class="py-section-padding px-gutter max-w-container-max mx-auto">
       <div class="animate-fade-in text-center mb-12">
-        <h2 class="font-headline-md text-display-md mb-4 text-shadow-lg">Skills</h2>
+        <h2 class="sky-copy font-headline-md text-display-md mb-4">Skills</h2>
         <div class="w-20 h-1 bg-primary mx-auto rounded-full" />
-        <p class="text-headline-sm text-on-surface max-w-xl mx-auto mt-4">A refined skills along the journey.</p>
+        <p class="sky-copy-muted text-body-md md:text-body-lg font-normal leading-relaxed max-w-2xl mx-auto mt-4">
+          Frontend, backend, delivery, and tools I use to build and ship web applications.
+        </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <SkillCard
@@ -156,7 +162,7 @@ onMounted(() => {
 
     <!-- <section id="education" class="py-section-padding px-gutter">
       <div class="animate-fade-in text-center mb-20">
-        <h2 class="font-headline-md text-display-md mb-4 text-shadow-lg">Education</h2>
+        <h2 class="sky-copy font-headline-md text-display-md mb-4">Education</h2>
         <div class="w-20 h-1 bg-primary mx-auto rounded-full" />
       </div>
       <div class="max-w-4xl mx-auto glass-panel p-12 rounded-2xl relative overflow-hidden">
@@ -178,30 +184,31 @@ onMounted(() => {
 
     <section id="contact" class="py-section-padding px-gutter max-w-container-max mx-auto">
       <div class="animate-fade-in text-center mb-12">
-        <h2 class="font-headline-md text-display-md mb-4 text-shadow-lg">Contact</h2>
+        <h2 class="sky-copy font-headline-md text-display-md mb-4">Contact</h2>
         <div class="w-20 h-1 bg-primary mx-auto rounded-full" />
       </div>
       <div class="relative z-10 max-w-container-max mx-auto w-full">
         <div class="space-y-stack-xl text-center mx-auto max-w-4xl glass-panel animate-fade-in rounded-xl p-6 md:p-8">
-          <p class="text-body-lg text-on-surface/80 mb-8">
-            Ready to start a project together? Whether you have a clear vision or just a spark of an idea, I'm here to bring it to life.
+          <p class="text-body-lg text-on-surface mb-8">
+            Ready to start a project together? I'm here to bring it to life.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a
               v-for="contact in contacts"
               :key="contact.label"
-              type="button"
-              class="flex items-center gap-4 w-full max-w-sm text-left glass-panel p-4 rounded-xl cursor-pointer"
-              @click="openUrl(contact.value)"
+              :href="contact.value"
+              class="flex items-center gap-4 w-full min-w-0 text-left glass-panel p-4 rounded-xl"
+              :target="contact.value.startsWith('mailto:') ? undefined : '_blank'"
+              :rel="contact.value.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
             >
-              <div class="min-w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center">
+              <div class="min-w-12 h-12 shrink-0 bg-secondary/20 rounded-lg flex items-center justify-center">
                 <FontAwesomeIcon :icon="contact.icon" class="text-secondary text-xl" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <p class="text-label-caps font-bold text-secondary">{{ contact.label }}</p>
                 <p class="text-body-sm md:text-body-md break-all">{{ contact.title }}</p>
               </div>
-            </button>
+            </a>
           </div>
         </div>
       </div>

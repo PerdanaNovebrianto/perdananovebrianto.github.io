@@ -25,5 +25,10 @@ dist-ssr
 *.sln
 *.sw?
 
-# Superpowers docs (local planning/specs)
+# AI related files
+.claude/
+.cursor/
+.impeccable/
+.serena/
 docs/superpowers/
+graphify-out/
