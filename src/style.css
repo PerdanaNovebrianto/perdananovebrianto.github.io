@@ -495,8 +495,8 @@ html {
     animation-duration: 3s;
   }
 
-  .parallax-wave > use:nth-child(1),
-  .parallax-wave > use:nth-child(2) {
+  .parallax-wave > use:nth-child(3),
+  .parallax-wave > use:nth-child(4) {
     display: none;
   }
 }
