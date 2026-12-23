@@ -148,7 +148,7 @@ onMounted(() => {
         <h2 class="sky-copy font-headline-md text-display-md mb-4">Skills</h2>
         <div class="w-20 h-1 bg-primary mx-auto rounded-full" />
         <p class="sky-copy-muted text-body-md md:text-body-lg font-normal leading-relaxed max-w-2xl mx-auto mt-4">
-          Frontend, backend, delivery, and tools I use to build and ship web applications.
+          Frontend, backend, delivery, and tools used to build and ship web applications.
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
