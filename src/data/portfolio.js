@@ -135,7 +135,7 @@ export const skillCategories = [
         label: 'Databases',
         skills: [
           { name: 'MongoDB', level: 'Exploring' },
-          { name: 'MySQL', level: 'Familiar' },
+          { name: 'MySQL', level: 'Daily' },
           { name: 'PostgreSQL', level: 'Exploring' },
         ],
       },
