@@ -166,7 +166,7 @@ export const skillCategories = [
         skills: [{ name: 'CI/CD', level: 'Familiar' }],
       },
       {
-        label: 'Version control',
+        label: 'Version Control',
         skills: [{ name: 'Git', level: 'Daily' }],
       },
     ],
@@ -186,7 +186,7 @@ export const skillCategories = [
         ],
       },
       {
-        label: 'Design and tracking',
+        label: 'Design and Tracking',
         skills: [
           { name: 'Figma', level: 'Familiar' },
           { name: 'Jira', level: 'Familiar' },
