@@ -189,13 +189,13 @@ export const skillCategories = [
         label: 'Design and Tracking',
         skills: [
           { name: 'Figma', level: 'Familiar' },
-          { name: 'Jira', level: 'Familiar' },
+          { name: 'Jira', level: 'Daily' },
         ],
       },
       {
         label: 'Development',
         skills: [
-          { name: 'Cursor', level: 'Familiar' },
+          { name: 'Cursor', level: 'Daily' },
           { name: 'Firebase', level: 'Familiar' },
           { name: 'Postman', level: 'Familiar' },
         ],
